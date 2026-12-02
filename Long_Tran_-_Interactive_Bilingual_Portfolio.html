@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Quốc Long (Long Tran) — Conference Interpreter & Voice Actor</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f6f2eb',
+            paper: '#fcfaf6',
+            espresso: '#24211d',
+            warmgray: '#5c554c',
+            terracotta: '#7c5838',
+            terracottaHover: '#634429',
+            sage: '#4d5d4e',
+            sand: '#e7ddd0',
+            borderWarm: '#dfd6c8'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle editorial styling */
+    body {
+      background-color: #f6f2eb;
+      color: #24211d;
+    }
+    .editorial-shadow {
+      box-shadow: 0 10px 30px -10px rgba(36, 33, 29, 0.06);
+    }
+    .domain-card {
+      scroll-margin-top: 92px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-paper">
+
+  <!-- Optional Welcome Gateway Banner (Dismissible or Instant Language Choice) -->
+  <div id="language-gateway" class="bg-espresso text-paper border-b border-terracotta/30 transition-all duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <div class="flex items-center gap-2.5 text-center sm:text-left">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="gateway-prompt" class="text-sand">Welcome · Chào mừng — Select your preferred viewing language:</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="selectLanguage('en', true)" id="gw-en" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-paper hover:bg-terracottaHover transition cursor-pointer">
+          English
+        </button>
+        <button onclick="selectLanguage('vi', true)" id="gw-vi" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper/10 text-paper hover:bg-paper/20 border border-paper/20 transition cursor-pointer">
+          Tiếng Việt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-terracotta text-paper flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-terracottaHover transition">
+          LT
+        </div>
+        <div>
+          <span class="font-serif font-semibold text-lg tracking-tight text-espresso block leading-none">Trần Quốc Long</span>
+          <span class="text-[11px] uppercase tracking-widest text-warmgray font-medium" data-i18n="navSubtitle">Conference Interpreter</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Jump Links (Desktop) -->
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-warmgray mr-2">
+          <a href="#domains" class="hover:text-terracotta transition" data-i18n="navDomains">Specializations</a>
+          <a href="#history" class="hover:text-terracotta transition" data-i18n="navHistory">Career & Education</a>
+        </nav>
+
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-full p-1 bg-sand/70 border border-borderWarm" role="group" aria-label="Language Switcher">
+          <button id="btn-en" onclick="selectLanguage('en', false)" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-terracotta text-paper shadow-sm cursor-pointer">
+            English
+          </button>
+          <button id="btn-vi" onclick="selectLanguage('vi', false)" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-espresso hover:text-terracotta cursor-pointer">
+            Tiếng Việt
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-10">
+
+    <!-- 1. HERO & EXECUTIVE OVERVIEW CARD -->
+    <section class="bg-paper border border-borderWarm rounded-3xl p-6 sm:p-10 md:p-12 editorial-shadow relative overflow-hidden">
+      <!-- Decorative subtle corner accent -->
+      <div class="hidden sm:block absolute top-0 right-0 w-48 h-48 bg-sand/30 rounded-bl-full -mr-12 -mt-12 pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/10 text-sage text-xs font-semibold tracking-wider uppercase mb-4">
+          <i class="fa-solid fa-microphone-lines"></i>
+          <span data-i18n="eyebrow">Professional Conference Interpreter & Voice Actor</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso tracking-tight leading-tight">
+          Trần Quốc Long <span class="text-terracotta font-normal italic">(Long Tran)</span>
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-warmgray mt-2" data-i18n="tagline">
+          Bridging Languages, Cultures, and Ideas — 10+ Years of High-Stakes Interpretation
+        </p>
+
+        <p class="mt-5 text-base sm:text-lg text-espresso/90 leading-relaxed max-w-3xl" data-i18n="bio">
+          Seasoned Professional Conference Interpreter and Voice Actor (since 2014) delivering Simultaneous (SI), Remote Simultaneous (RSI), Consecutive (CI), and Whispered (Chuchotage) interpretation, alongside bilingual event hosting and voiceover production. Known for a warm bass-baritone voice, rapid domain mastery, and nuanced cultural fluency across Vietnamese (Native), English (Near-Native / C2), and French (Professional Working Proficiency / B2).
+        </p>
+
+        <!-- Key Info & Privacy-Conscious Contact Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-7">
+          <div class="bg-parchment border border-borderWarm rounded-2xl p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmgray block mb-1" data-i18n="lblAvailability">Location & Availability</span>
+            <div class="flex items-start gap-2.5 text-sm font-medium text-espresso">
+              <i class="fa-solid fa-globe text-sage mt-1"></i>
+              <span data-i18n="valAvailability">Based in Vietnam, available globally</span>
+            </div>
+          </div>
+
+          <div class="bg-parchment border border-borderWarm rounded-2xl p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmgray block mb-1" data-i18n="lblPhone">Phone / Zalo / WhatsApp</span>
+            <div class="flex items-center gap-2.5 text-sm font-medium text-espresso">
+              <i class="fa-solid fa-phone text-terracotta"></i>
+              <a href="tel:+84794687451" class="hover:text-terracotta underline decoration-borderWarm underline-offset-4">+84 794 687 451</a>
+              <button onclick="copyContact('+84 794 687 451', 'phone')" class="ml-auto text-xs px-2 py-1 rounded-lg bg-sand/70 hover:bg-sand text-espresso transition cursor-pointer" title="Copy number">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-parchment border border-borderWarm rounded-2xl p-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-warmgray block mb-1" data-i18n="lblEmail">Direct Email</span>
+            <div class="flex items-center gap-2.5 text-sm font-medium text-espresso">
+              <i class="fa-regular fa-envelope text-terracotta"></i>
+              <a href="mailto:long.tranquoc@live.com" class="hover:text-terracotta underline decoration-borderWarm underline-offset-4 truncate">long.tranquoc@live.com</a>
+              <button onclick="copyContact('long.tranquoc@live.com', 'email')" class="ml-auto text-xs px-2 py-1 rounded-lg bg-sand/70 hover:bg-sand text-espresso transition cursor-pointer" title="Copy email">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Feedback Toast -->
+        <div id="copy-toast" class="hidden mt-3 text-xs font-medium text-sage bg-sage/10 border border-sage/20 rounded-xl px-3.5 py-2 w-fit">
+          <i class="fa-solid fa-check mr-1.5"></i><span id="copy-toast-text">Copied to clipboard</span>
+        </div>
+
+        <!-- Prominent Media & Deep-Dive Action Links -->
+        <div class="mt-7 pt-6 border-t border-borderWarm">
+          <span class="text-xs font-bold uppercase tracking-wider text-warmgray block mb-3" data-i18n="lblMedia">Listen, Watch & Explore Full Track Record</span>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://drive.google.com/drive/folders/1DV2cTsKT2qpJjmmutQ650LKGmPeHB0fe" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-terracotta text-paper font-semibold text-sm hover:bg-terracottaHover transition shadow-sm">
+              <i class="fa-solid fa-headphones"></i>
+              <span data-i18n="btnVoice">Voice Samples (Google Drive)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@longtran.terp" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-espresso text-paper font-semibold text-sm hover:bg-espresso/90 transition shadow-sm">
+              <i class="fa-brands fa-tiktok"></i>
+              <span data-i18n="btnTikTok">TikTok (@longtran.terp)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+            </a>
+
+            <a href="https://docs.google.com/spreadsheets/d/14iMmRikMo8e--YQe0Fo6V2dD17ZgPnQPAFfFKxmsscQ/edit?gid=2124422793#gid=2124422793" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-parchment text-espresso border border-borderWarm font-semibold text-sm hover:bg-sand/60 transition">
+              <i class="fa-solid fa-table-list text-sage"></i>
+              <span data-i18n="btnSheet">Full Experience Log (Google Sheets)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/longtran26/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-parchment text-espresso border border-borderWarm font-semibold text-sm hover:bg-sand/60 transition">
+              <i class="fa-brands fa-linkedin text-terracotta"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Languages, Booth Hardware & Certifications Summary Bar -->
+        <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4 bg-parchment/80 border border-borderWarm rounded-2xl p-5">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1.5" data-i18n="capLangTitle">Working Languages</h3>
+            <p class="text-sm text-espresso leading-snug" data-i18n="capLangDesc">
+              <strong>Vietnamese</strong> (Native) ↔ <strong>English</strong> (Near-Native / C2) &amp; <strong>French</strong> (Professional Working / B2)
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1.5" data-i18n="capTechTitle">Booth Hardware & RSI Platforms</h3>
+            <p class="text-sm text-espresso leading-snug" data-i18n="capTechDesc">
+              Bosch &amp; Williams Sound booth systems; Zoom, KUDO, Interprefy, Interactio, MS Teams, Boostlingo
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1.5" data-i18n="capCertTitle">Modes & Certifications</h3>
+            <p class="text-sm text-espresso leading-snug" data-i18n="capCertDesc">
+              SI, RSI, CI, Whispered, Bilingual MC, Dubbing · HIPAA Compliance &amp; Medical Interpreting Certified
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE DOMAIN DIRECTORY (JUMP TO SPECIALIZATION) -->
+    <section id="domains" class="bg-paper border border-borderWarm rounded-3xl p-6 sm:p-8 editorial-shadow">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sage block mb-1" data-i18n="dirEyebrow">Domain Expertise</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso" data-i18n="dirTitle">Explore Relevant Experience by Topic</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-warmgray" data-i18n="dirHint">Click a topic below to jump directly to its assignments, or scroll down to read all.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="#domain-tech" class="group flex items-center justify-between p-4 rounded-2xl bg-parchment border border-borderWarm hover:border-terracotta hover:bg-sand/40 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center text-lg group-hover:bg-terracotta group-hover:text-paper transition">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+              <span class="font-semibold text-espresso block text-sm sm:text-base" data-i18n="pillTech">AI, Tech, Cloud & Digital Economy</span>
+              <span class="text-xs text-warmgray" data-i18n="pillTechSub">Google, Microsoft, Canva, Meta, Roblox, GIZ</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-down text-warmgray group-hover:text-terracotta transition"></i>
+        </a>
+
+        <a href="#domain-security" class="group flex items-center justify-between p-4 rounded-2xl bg-parchment border border-borderWarm hover:border-terracotta hover:bg-sand/40 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sage/15 text-sage flex items-center justify-center text-lg group-hover:bg-sage group-hover:text-paper transition">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <span class="font-semibold text-espresso block text-sm sm:text-base" data-i18n="pillSec">Law Enforcement, Defense, Maritime & HAZMAT</span>
+              <span class="text-xs text-warmgray" data-i18n="pillSecSub">UNODC, Expertise France, CHODs, ASEAN Coast Guard, NNSA</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-down text-warmgray group-hover:text-terracotta transition"></i>
+        </a>
+
+        <a href="#domain-health" class="group flex items-center justify-between p-4 rounded-2xl bg-parchment border border-borderWarm hover:border-terracotta hover:bg-sand/40 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/10 text-terracotta flex items-center justify-center text-lg group-hover:bg-terracotta group-hover:text-paper transition">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <span class="font-semibold text-espresso block text-sm sm:text-base" data-i18n="pillHealth">Public Health, Medicine, Pharma & MedTech</span>
+              <span class="text-xs text-warmgray" data-i18n="pillHealthSub">FHI360, AstraZeneca, UK Embassy, PATH/USAID, NTT Medical</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-down text-warmgray group-hover:text-terracotta transition"></i>
+        </a>
+
+        <a href="#domain-policy" class="group flex items-center justify-between p-4 rounded-2xl bg-parchment border border-borderWarm hover:border-terracotta hover:bg-sand/40 transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sage/15 text-sage flex items-center justify-center text-lg group-hover:bg-sage group-hover:text-paper transition">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+              <span class="font-semibold text-espresso block text-sm sm:text-base" data-i18n="pillPolicy">ESG, Public Policy, Finance, Agriculture & Culture</span>
+              <span class="text-xs text-warmgray" data-i18n="pillPolicySub">GRI–ISSB, EUDR, BCG, HSBC Premier, UNESCO Óc Eo–Ba Thê</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-down text-warmgray group-hover:text-terracotta transition"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. DOMAIN DEEP-DIVE SECTIONS (2021 - 2026) -->
+    <div id="experience-list" class="space-y-8">
+      <!-- Dynamic Domain Cards injected by JS for clean bilingual synchronization -->
+    </div>
+
+    <!-- 4. INSTITUTIONAL HISTORY & EDUCATION -->
+    <section id="history" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Institutional Experience (2 cols) -->
+      <div class="lg:col-span-2 bg-paper border border-borderWarm rounded-3xl p-6 sm:p-8 editorial-shadow">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage block mb-1" data-i18n="histEyebrow">Career Background</span>
+        <h2 class="font-serif text-2xl font-semibold text-espresso mb-6" data-i18n="histTitle">Institutional & Work History</h2>
+        <div id="work-history-list" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Education (1 col) -->
+      <div class="bg-paper border border-borderWarm rounded-3xl p-6 sm:p-8 editorial-shadow flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta block mb-1" data-i18n="eduEyebrow">Academic Credentials</span>
+          <h2 class="font-serif text-2xl font-semibold text-espresso mb-6" data-i18n="eduTitle">Education</h2>
+          <div id="education-list" class="space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-borderWarm">
+          <p class="text-xs text-warmgray leading-relaxed mb-4" data-i18n="footerCtaText">
+            Looking for a full chronological log of 100+ conferences or want to hear booth samples?
+          </p>
+          <div class="flex flex-col gap-2.5">
+            <a href="https://drive.google.com/drive/folders/1DV2cTsKT2qpJjmmutQ650LKGmPeHB0fe" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta text-paper text-xs font-semibold hover:bg-terracottaHover transition">
+              <i class="fa-solid fa-headphones"></i>
+              <span data-i18n="btnVoiceShort">Listen to Voice Samples</span>
+            </a>
+            <a href="#top" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-parchment border border-borderWarm text-espresso text-xs font-semibold hover:bg-sand/60 transition">
+              <i class="fa-solid fa-arrow-up"></i>
+              <span data-i18n="btnBackTop">Back to Overview</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderWarm bg-paper py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+      <div>
+        <strong class="text-espresso">Trần Quốc Long (Long Tran)</strong> · <span data-i18n="footerLoc">Based in Vietnam, available globally</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://drive.google.com/drive/folders/1DV2cTsKT2qpJjmmutQ650LKGmPeHB0fe" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta">Voice Samples</a>
+        <a href="https://www.tiktok.com/@longtran.terp" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta">TikTok</a>
+        <a href="https://docs.google.com/spreadsheets/d/14iMmRikMo8e--YQe0Fo6V2dD17ZgPnQPAFfFKxmsscQ/edit?gid=2124422793#gid=2124422793" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta" data-i18n="footerLog">Full Experience Log</a>
+        <a href="mailto:long.tranquoc@live.com" class="hover:text-terracotta">long.tranquoc@live.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const portfolioData = {
+      en: {
+        navSubtitle: "Conference Interpreter",
+        navDomains: "Specializations",
+        navHistory: "Career & Education",
+        eyebrow: "Professional Conference Interpreter & Voice Actor",
+        tagline: "Bridging Languages, Cultures, and Ideas — 10+ Years of High-Stakes Interpretation",
+        bio: "Seasoned Professional Conference Interpreter and Voice Actor (since 2014) delivering Simultaneous (SI), Remote Simultaneous (RSI), Consecutive (CI), and Whispered (Chuchotage) interpretation, alongside bilingual event hosting and voiceover production. Known for a warm bass-baritone voice, rapid domain mastery, and nuanced cultural fluency across Vietnamese (Native), English (Near-Native / C2), and French (Professional Working Proficiency / B2).",
+        lblAvailability: "Location & Availability",
+        valAvailability: "Based in Vietnam, available globally",
+        lblPhone: "Phone / Zalo / WhatsApp",
+        lblEmail: "Direct Email",
+        lblMedia: "Listen, Watch & Explore Full Track Record",
+        btnVoice: "Voice Samples (Google Drive)",
+        btnTikTok: "TikTok (@longtran.terp)",
+        btnSheet: "Full Experience Log (Google Sheets)",
+        capLangTitle: "Working Languages",
+        capLangDesc: "<strong>Vietnamese</strong> (Native) ↔ <strong>English</strong> (Near-Native / C2) &amp; <strong>French</strong> (Professional Working / B2)",
+        capTechTitle: "Booth Hardware & RSI Platforms",
+        capTechDesc: "Bosch &amp; Williams Sound booth systems; Zoom, KUDO, Interprefy, Interactio, MS Teams, Boostlingo",
+        capCertTitle: "Modes & Certifications",
+        capCertDesc: "SI, RSI, CI, Whispered, Bilingual MC, Dubbing · HIPAA Compliance &amp; Medical Interpreting Certified",
+        dirEyebrow: "Domain Expertise",
+        dirTitle: "Explore Relevant Experience by Topic",
+        dirHint: "Click a topic below to jump directly to its assignments, or scroll down to read all.",
+        pillTech: "AI, Tech, Cloud & Digital Economy",
+        pillTechSub: "Google, Microsoft, Canva, Meta, Roblox, GIZ",
+        pillSec: "Law Enforcement, Defense, Maritime & HAZMAT",
+        pillSecSub: "UNODC, Expertise France, CHODs, ASEAN Coast Guard, NNSA",
+        pillHealth: "Public Health, Medicine, Pharma & MedTech",
+        pillHealthSub: "FHI360, AstraZeneca, UK Embassy, PATH/USAID, NTT Medical",
+        pillPolicy: "ESG, Public Policy, Finance, Agriculture & Culture",
+        pillPolicySub: "GRI–ISSB, EUDR, BCG, HSBC Premier, UNESCO Óc Eo–Ba Thê",
+        histEyebrow: "Career Background",
+        histTitle: "Institutional & Work History",
+        eduEyebrow: "Academic Credentials",
+        eduTitle: "Education",
+        footerCtaText: "Looking for a full chronological log of conferences or want to hear booth samples?",
+        btnVoiceShort: "Listen to Voice Samples",
+        btnBackTop: "Back to Overview",
+        footerLoc: "Based in Vietnam, available globally",
+        footerLog: "Full Experience Log",
+        backTopLink: "↑ Back to Domains",
+        domains: [
+          {
+            id: "domain-tech",
+            icon: "fa-microchip",
+            accent: "terracotta",
+            badge: "Specialization 01",
+            title: "AI, Tech, Cloud & Digital Economy",
+            items: [
+              { event: "Google AppFest 2026 & YouTube News Event", meta: "Hanoi, Nov 2026 · Onsite SI", desc: "Google & YouTube ecosystem, creator economy, and digital media showcases." },
+              { event: "Gamesforum Vietnam 2026", meta: "JW Marriott Hanoi, Nov 2026 · Onsite SI", desc: "Mobile gaming monetization, ad-tech, and developer growth." },
+              { event: "Vietnam Innovation Summit 2026", meta: "Ho Chi Minh City, Nov 2026 · Onsite SI", desc: "Regional venture capital, deep tech, and enterprise digital transformation." },
+              { event: "Microsoft Executive Summit, Azure Tech Briefings & ASEAN Digital Trust Summit", meta: "Remote / KUDO, 2025–2026 · RSI", desc: "Multiple remote simultaneous engagements covering cloud migration, enterprise AI, and regulatory frameworks." },
+              { event: "Canva Vietnam Launching Event (“Phường A.I Đồ”)", meta: "Ho Chi Minh City, Apr 2026 · Onsite SI", desc: "Generative AI design tools and localized product launch." },
+              { event: "Louis Vuitton Workshop on AI Application", meta: "Ho Chi Minh City, Mar 2026 · Onsite SI", desc: "Luxury retail AI integration, supply chain optimization, and customer experience." },
+              { event: "Roblox Creator Meetup", meta: "Ho Chi Minh City, Mar 2026 · Onsite SI", desc: "Gaming platform infrastructure and developer monetization." },
+              { event: "GIZ — AI for Teaching & Research and Digital Skills to Succeed (DS2S)", meta: "Ho Chi Minh City, 2025–2026 · Onsite SI", desc: "Academic AI ethics, machine learning research, and digital education policy." },
+              { event: "Meta — Horizon World Creator Program & Platform Policy Compliance", meta: "Seoul & Remote/KUDO, 2021–2025 · SI & RSI", desc: "Creator ecosystems and regional platform governance." },
+              { event: "Super Vietnam 2025 (Blockchain & AI Week) & Viettel Data Center & Cloud Summit", meta: "Da Nang & HCMC, 2025 · Onsite SI", desc: "Web3, AI infrastructure, and enterprise cloud architecture." }
+            ]
+          },
+          {
+            id: "domain-security",
+            icon: "fa-shield-halved",
+            accent: "sage",
+            badge: "Specialization 02",
+            title: "Law Enforcement, Defense, Maritime Security & CBRN/HAZMAT",
+            items: [
+              { event: "HAZMAT & Chemical Emergency Response Training — Global Port Safety & Expertise France", meta: "Ulsan Fire Training Center, South Korea, Sep 2026 (10 days) · Onsite SI", desc: "Intensive interpretation for port chemical safety, emergency containment, and firefighter tactical drills." },
+              { event: "UNODC Regional Case Forum on Maritime Crisis & 5th ASEAN Coast Guard Forum", meta: "Remote / Zoom, Jun & Sep 2026 · RSI", desc: "Regional coast guard commanders and maritime interdiction coordination." },
+              { event: "Chemical Security Workshop", meta: "Bangkok, Thailand, Aug 2026 · Onsite SI", desc: "Regional chemical supply chain security and dual-use material safeguards." },
+              { event: "ASEAN Multilateral Judicial Knowledge Exchange on TIP Cases — UNODC", meta: "Brunei, Feb 2026 · Onsite SI", desc: "Victim-sensitive adjudication and cross-border trafficking-in-persons prosecution." },
+              { event: "Chiefs of Defense Conference (CHODs) 2025 — U.S. INDOPACOM & Royal Thai Armed Forces", meta: "Hua Hin, Thailand, Aug 2025 · Onsite SI", desc: "High-level defense diplomacy and Indo-Pacific security dialogues." },
+              { event: "UNODC Regional Law Enforcement Capacity-Building Series", meta: "Manila, Kuala Lumpur, Siem Reap, Cebu, Bali, Chiang Mai, 2023–2025 · SI & Hybrid", desc: "Air Cargo & Postal Security, Ransomware & Digital Forensics, Hazardous Waste Trafficking, and Transnational Crime." },
+              { event: "Nuclear Security Culture Training — U.S. National Nuclear Security Administration (NNSA)", meta: "Da Lat, Jul 2025 · Onsite SI", desc: "Nuclear reactor facility security protocols and regulatory compliance." }
+            ]
+          },
+          {
+            id: "domain-health",
+            icon: "fa-heart-pulse",
+            accent: "terracotta",
+            badge: "Specialization 03",
+            title: "Public Health, Medicine, Pharmaceuticals & MedTech",
+            items: [
+              { event: "FHI360 Regional Medical Training Program", meta: "Makati Shangri-La, Manila, Philippines, Aug 2026 · Onsite SI", desc: "Clinical protocols and regional public health capacity building." },
+              { event: "TPP Health-Tech Seminar & Vietnam Medi-Pharm / Hospital Management Asia", meta: "Ho Chi Minh City, 2025–2026 · Onsite SI", desc: "Hospital administration, medical devices, and digital healthcare systems." },
+              { event: "ACT6 Tuberculosis Screening Initiative — Ca Mau Dept. of Health & University of Sydney", meta: "Ca Mau, May 2026 · Onsite SI", desc: "Community tuberculosis screening and public health epidemiology." },
+              { event: "UK–Vietnam Digital Health Transformation Workshop — UK Embassy & KPMG", meta: "Ho Chi Minh City, Jan 2026 · Onsite SI", desc: "NHS digital health partnerships, medical IoT, and clinical AI." },
+              { event: "Preventive Healthcare & International Patient Coordination — NTT Medical Center Tokyo", meta: "Ho Chi Minh City, Jan 2026 · Onsite SI", desc: "Cross-border tertiary care and advanced medical diagnostics with MedArmor Clinic." },
+              { event: "AstraZeneca CVRM Centurion 2025 & Santen Pharma Townhalls", meta: "Remote / Zoom & KUDO, 2025 · RSI", desc: "Cardiovascular, renal, metabolic, and ophthalmic clinical updates." },
+              { event: "FIV Vietnam Health Day Conference", meta: "Hoi An, 2025 · Onsite SI", desc: "Regional healthcare innovation and clinical medical nutrition." },
+              { event: "Biosafety & Biosecurity Internal Audit Training — PATH / USAID & RAHO6", meta: "2023–2024 · Onsite SI", desc: "Laboratory biosafety standards and PCR diagnostic validation." }
+            ]
+          },
+          {
+            id: "domain-policy",
+            icon: "fa-seedling",
+            accent: "sage",
+            badge: "Specialization 04",
+            title: "Public Policy, ESG Sustainability, Finance, Agriculture & Culture",
+            items: [
+              { event: "Coffee & Cocoa Export and EUDR Compliance Conference", meta: "Ho Chi Minh City, Nov 2026 · Onsite SI", desc: "European Union Deforestation Regulation (EUDR), traceability, and sustainable commodity trade." },
+              { event: "Southern Trường Sơn Biodiversity Conservation Conference", meta: "Da Lat, Nov 2026 · Onsite SI", desc: "Forest ecosystem protection and regional conservation planning." },
+              { event: "Unlocking Interoperability between GRI and ISSB — Global Reporting Initiative (GRI)", meta: "HOSE, Ho Chi Minh City, May 2026 · Onsite SI", desc: "Global ESG disclosure frameworks and capital market sustainability reporting." },
+              { event: "Boston Consulting Group (BCG) — Lam Dong Provincial Master Planning", meta: "Da Lat, Jan–May 2026 · Onsite SI", desc: "Series of advisory sessions with the People's Committee of Lam Dong Province on economic strategy." },
+              { event: "Banking, Finance & Venture Capital Summits (2026)", meta: "Vietnam, 2026 · Onsite SI", desc: "HSBC Premier Market Outlook, VinVentures Venture Forum 2026, Asian Banking & Finance / Insurance Asia Summit, and Retail Asia Summit 2026." },
+              { event: "Aquaculture, Food Ingredients & Energy (2026)", meta: "Penang & Vietnam, 2026 · Onsite SI", desc: "SyAqua Global Summit 2026 (Penang), Aquaculture Vietnam & Vietshrimp Asia, FI Vietnam Halal Future, VIETNAM ETE & GREENERGY EXPO, and Shanghai Electric Power / Trung Nam Energy." },
+              { event: "UNESCO World Heritage Nomination Campaign — Óc Eo–Ba Thê Archaeological Site", meta: "Rach Gia, 2025 · Onsite SI", desc: "Field archaeology and international heritage evaluation." }
+            ]
+          }
+        ],
+        history: [
+          { period: "2014 – Present", role: "Freelance Conference Interpreter, Translator & Voice Actor", org: "Global (Based in Vietnam)", desc: "Over 10 years of continuous practice delivering SI, RSI, CI, and voiceover services for UN agencies, embassies, ministries, and Fortune 500 enterprises." },
+          { period: "2021 – 2023", role: "Full-Time Conference Interpreter", org: "International Law Enforcement Academy (ILEA), Bangkok, Thailand", desc: "Delivered simultaneous and consecutive interpretation for regional law enforcement training on cybercrime, digital forensics, border control, and anti-money laundering." },
+          { period: "2015 – 2017", role: "Project Assistant", org: "CARMAH (Center for Applied Research on Men and Community Health)", desc: "Supported community health research, HIV/PrEP program coordination, and bilingual technical reporting." },
+          { period: "2014 – 2015", role: "Communication Officer", org: "Operation Smile Vietnam", desc: "Managed bilingual communications and field coordination for international humanitarian surgical missions." }
+        ],
+        education: [
+          { period: "2018 – 2020", degree: "Applied Linguistics & Interpretation Studies (Langues Étrangères Appliquées)", school: "Université Lumière Lyon 2, France" },
+          { period: "2011 – 2015", degree: "Bachelor of Arts in English (Professional Communication, Translation & Linguistics)", school: "Van Lang University, Vietnam" }
+        ]
+      },
+      vi: {
+        navSubtitle: "Phiên Dịch Viên Hội Nghị",
+        navDomains: "Lĩnh Vực Chuyên Môn",
+        navHistory: "Quá Trình Công Tác",
+        eyebrow: "Phiên Dịch Viên Hội Nghị Chuyên Nghiệp & Diễn Viên Lồng Tiếng",
+        tagline: "Kết Nối Ngôn Ngữ, Văn Hóa và Tri Thức — Hơn 10 Năm Kinh Nghiệm Phiên Dịch Cấp Cao",
+        bio: "Phiên dịch viên Hội nghị Chuyên nghiệp và Diễn viên Lồng tiếng với hơn 10 năm kinh nghiệm (từ năm 2014) trong các hình thức Phiên dịch Song song / Cabin (SI), Phiên dịch Cabin Trực tuyến (RSI), Phiên dịch Nối tiếp (CI) và Phiên dịch Thầm (Chuchotage), kết hợp dẫn chương trình song ngữ (MC) và thu âm lồng tiếng. Sở hữu chất giọng trầm ấm (bass-baritone), khả năng nắm bắt thuật ngữ nhanh nhạy và sự am hiểu văn hóa sâu sắc ở ba ngôn ngữ: Tiếng Việt (Bản ngữ), Tiếng Anh (Thành thạo như bản xứ / C2) và Tiếng Pháp (Thành thạo công việc / B2).",
+        lblAvailability: "Khu Vực Hoạt Động",
+        valAvailability: "Làm việc tại Việt Nam, sẵn sàng công tác toàn cầu",
+        lblPhone: "Điện Thoại / Zalo / WhatsApp",
+        lblEmail: "Email Trực Tiếp",
+        lblMedia: "Nghe Mẫu Giọng, Xem Video & Tra Cứu Toàn Bộ Kinh Nghiệm",
+        btnVoice: "Mẫu Giọng Đọc (Google Drive)",
+        btnTikTok: "TikTok (@longtran.terp)",
+        btnSheet: "Danh Mục Sự Kiện Đầy Đủ (Google Sheets)",
+        capLangTitle: "Ngôn Ngữ Làm Việc",
+        capLangDesc: "<strong>Tiếng Việt</strong> (Bản ngữ) ↔ <strong>Tiếng Anh</strong> (C2 / Near-Native) &amp; <strong>Tiếng Pháp</strong> (B2 / Chuyên nghiệp)",
+        capTechTitle: "Thiết Bị Cabin & Nền Tảng RSI",
+        capTechDesc: "Hệ thống cabin Bosch &amp; Williams Sound; Zoom, KUDO, Interprefy, Interactio, MS Teams, Boostlingo",
+        capCertTitle: "Hình Thức & Chứng Chỉ",
+        capCertDesc: "SI, RSI, CI, Phiên dịch Thầm, MC Song ngữ, Lồng tiếng · Chứng chỉ Bảo mật Y tế HIPAA &amp; Thuật ngữ Y khoa",
+        dirEyebrow: "Lĩnh Vực Chuyên Sâu",
+        dirTitle: "Xem Kinh Nghiệm Phiên Dịch Theo Chủ Đề",
+        dirHint: "Nhấn vào một lĩnh vực bên dưới để chuyển nhanh tới danh sách sự kiện, hoặc cuộn xuống để xem toàn bộ.",
+        pillTech: "AI, Công Nghệ, Đám Mây & Kinh Tế Số",
+        pillTechSub: "Google, Microsoft, Canva, Meta, Roblox, GIZ",
+        pillSec: "Thực Thi Pháp Luật, Quốc Phòng, Hàng Hải & HAZMAT",
+        pillSecSub: "UNODC, Expertise France, CHODs, Cảnh sát biển ASEAN, NNSA",
+        pillHealth: "Y Tế Công Cộng, Y Khoa, Dược Phẩm & MedTech",
+        pillHealthSub: "FHI360, AstraZeneca, Đại sứ quán Anh, PATH/USAID, NTT Medical",
+        pillPolicy: "ESG, Chính Sách Công, Tài Chính, Nông Nghiệp & Văn Hóa",
+        pillPolicySub: "GRI–ISSB, EUDR, BCG, HSBC Premier, Di sản UNESCO Óc Eo–Ba Thê",
+        histEyebrow: "Hồ Sơ Nghề Nghiệp",
+        histTitle: "Quá Trình Công Tác & Kinh Nghiệm Tổ Chức",
+        eduEyebrow: "Trình Độ Chuyên Môn",
+        eduTitle: "Học Vấn & Đào Tạo",
+        footerCtaText: "Bạn muốn xem nhật ký chi tiết toàn bộ sự kiện đã thực hiện hoặc nghe thử mẫu giọng cabin?",
+        btnVoiceShort: "Nghe Mẫu Giọng Đọc",
+        btnBackTop: "Về Đầu Trang",
+        footerLoc: "Làm việc tại Việt Nam, sẵn sàng công tác toàn cầu",
+        footerLog: "Danh Mục Sự Kiện Đầy Đủ",
+        backTopLink: "↑ Về Danh Mục Lĩnh Vực",
+        domains: [
+          {
+            id: "domain-tech",
+            icon: "fa-microchip",
+            accent: "terracotta",
+            badge: "Chuyên Ngành 01",
+            title: "Công Nghệ, Trí Tuệ Nhân Tạo (AI), Đám Mây & Kinh Tế Số",
+            items: [
+              { event: "Google AppFest 2026 & Sự Kiện YouTube News", meta: "Hà Nội, 11/2026 · Phiên dịch cabin trực tiếp", desc: "Hệ sinh thái Google & YouTube, kinh tế sáng tạo nội dung và truyền thông số." },
+              { event: "Gamesforum Vietnam 2026", meta: "JW Marriott Hà Nội, 11/2026 · Phiên dịch cabin trực tiếp", desc: "Tăng trưởng ứng dụng di động, công nghệ quảng cáo (ad-tech) và phát triển game." },
+              { event: "Vietnam Innovation Summit 2026", meta: "TP.HCM, 11/2026 · Phiên dịch cabin trực tiếp", desc: "Đầu tư mạo hiểm khu vực, công nghệ sâu (deep tech) và chuyển đổi số." },
+              { event: "Microsoft Executive Summit, Azure Tech Briefings & ASEAN Digital Trust Summit", meta: "Trực tuyến / KUDO, 2025–2026 · Phiên dịch RSI", desc: "Chuỗi hội nghị về chuyển đổi đám mây, AI doanh nghiệp và khung pháp lý niềm tin số." },
+              { event: "Sự Kiện Ra Mắt Canva Việt Nam (“Phường A.I Đồ”)", meta: "TP.HCM, 04/2026 · Phiên dịch cabin trực tiếp", desc: "Công cụ thiết kế AI tạo sinh và ra mắt sản phẩm bản địa hóa." },
+              { event: "Hội Thảo Ứng Dụng AI của Louis Vuitton", meta: "TP.HCM, 03/2026 · Phiên dịch cabin trực tiếp", desc: "Tích hợp AI trong bán lẻ xa xỉ, tối ưu hóa chuỗi cung ứng và trải nghiệm khách hàng." },
+              { event: "Roblox Creator Meetup", meta: "TP.HCM, 03/2026 · Phiên dịch cabin trực tiếp", desc: "Hạ tầng nền tảng game và mô hình doanh thu cho nhà phát triển." },
+              { event: "GIZ — AI trong Giảng Dạy & Nghiên Cứu và Kỹ Năng Số để Thành Công (DS2S)", meta: "TP.HCM, 2025–2026 · Phiên dịch cabin trực tiếp", desc: "Đạo đức AI học thuật, nghiên cứu học máy và chính sách giáo dục số." },
+              { event: "Meta — Chương Trình Sáng Tạo Horizon World & Chính Sách Nền Tảng", meta: "Seoul & Trực tuyến/KUDO, 2021–2025 · SI & RSI", desc: "Hệ sinh thái nhà sáng tạo và quản trị nền tảng khu vực." },
+              { event: "Super Vietnam 2025 (Tuần Lễ Blockchain & AI) & Hội Nghị Cloud Viettel", meta: "Đà Nẵng & TP.HCM, 2025 · Phiên dịch cabin trực tiếp", desc: "Web3, hạ tầng AI và kiến trúc điện toán đám mây doanh nghiệp." }
+            ]
+          },
+          {
+            id: "domain-security",
+            icon: "fa-shield-halved",
+            accent: "sage",
+            badge: "Chuyên Ngành 02",
+            title: "Thực Thi Pháp Luật, Quốc Phòng, An Ninh Hàng Hải & Ứng Phó Hóa Chất (HAZMAT)",
+            items: [
+              { event: "Khóa Huấn Luyện Ứng Phó Sự Cố Hóa Chất (HAZMAT) — Global Port Safety & Expertise France", meta: "Trung tâm Huấn luyện PCCC Ulsan, Hàn Quốc, 09/2026 (10 ngày) · Cabin trực tiếp", desc: "An toàn hóa chất cảng biển, cô lập sự cố và diễn tập cứu hỏa chiến thuật tại hiện trường." },
+              { event: "Diễn Đàn Tình Huống Khu Vực UNODC về Khủng Hoảng Hàng Hải & Diễn Đàn Cảnh Sát Biển ASEAN lần 5", meta: "Trực tuyến / Zoom, 06 & 09/2026 · Phiên dịch RSI", desc: "Phiên dịch cho tư lệnh cảnh sát biển khu vực và điều phối tuần tra hàng hải." },
+              { event: "Hội Thảo An Ninh Hóa Chất Khu Vực", meta: "Bangkok, Thái Lan, 08/2026 · Phiên dịch cabin trực tiếp", desc: "An ninh chuỗi cung ứng hóa chất và kiểm soát vật liệu lưỡng dụng." },
+              { event: "Trao Đổi Kiến Thức Tư Pháp Đa Phương ASEAN về Xét Xử Án Mua Bán Người — UNODC", meta: "Brunei, 02/2026 · Phiên dịch cabin trực tiếp", desc: "Xét xử nhạy cảm với nạn nhân và hợp tác tư pháp xuyên biên giới." },
+              { event: "Hội Nghị Tư Lệnh Quốc Phòng Ấn Độ Dương - Thái Bình Dương (CHODs) 2025", meta: "Hua Hin, Thái Lan, 08/2025 · Phiên dịch cabin trực tiếp", desc: "Đối thoại ngoại giao quốc phòng cấp cao cùng Bộ Tư lệnh Ấn Độ Dương - Thái Bình Dương Hoa Kỳ." },
+              { event: "Chuỗi Tập Huấn Nâng Cao Năng Lực Thực Thi Pháp Luật Khu Vực của UNODC", meta: "Manila, Kuala Lumpur, Siem Reap, Cebu, Bali, Chiang Mai, 2023–2025", desc: "An ninh Hàng không & Bưu chính, Điều tra Ransomware & Chứng cứ Số, Chất thải Nguy hại và Tội phạm Xuyên quốc gia." },
+              { event: "Tập Huấn Văn Hóa An Ninh Hạt Nhân — Cơ Quan An Ninh Hạt Nhân Quốc Gia Hoa Kỳ (NNSA)", meta: "Đà Lạt, 07/2025 · Phiên dịch cabin trực tiếp", desc: "An ninh cơ sở lò phản ứng hạt nhân và tuân thủ quy định an toàn." }
+            ]
+          },
+          {
+            id: "domain-health",
+            icon: "fa-heart-pulse",
+            accent: "terracotta",
+            badge: "Chuyên Ngành 03",
+            title: "Y Tế Công Cộng, Y Khoa, Dược Phẩm & Công Nghệ Y Tế (MedTech)",
+            items: [
+              { event: "Chương Trình Đào Tạo Y Khoa Khu Vực của FHI360", meta: "Makati Shangri-La, Manila, Philippines, 08/2026 · Cabin trực tiếp", desc: "Phác đồ lâm sàng và nâng cao năng lực y tế công cộng khu vực." },
+              { event: "Hội Thảo Công Nghệ Y Tế TPP & Triển Lãm Vietnam Medi-Pharm / Quản Lý Bệnh Viện Châu Á", meta: "TP.HCM, 2025–2026 · Phiên dịch cabin trực tiếp", desc: "Quản trị bệnh viện, thiết bị y tế và hệ thống y tế số." },
+              { event: "Dự Án Sàng Lọc Lao Cộng Đồng ACT6 — Sở Y Tế Cà Mau & Đại Học Sydney", meta: "Cà Mau, 05/2026 · Phiên dịch cabin trực tiếp", desc: "Sàng lọc bệnh lao chủ động trong cộng đồng và dịch tễ học." },
+              { event: "Hội Thảo Chuyển Đổi Số Y Tế Vương Quốc Anh – Việt Nam — Đại Sứ Quán Anh & KPMG", meta: "TP.HCM, 01/2026 · Phiên dịch cabin trực tiếp", desc: "Hợp tác y tế số NHS, IoT y tế và ứng dụng AI lâm sàng." },
+              { event: "Y Tế Dự Phòng & Điều Phối Bệnh Nhân Quốc Tế — Trung Tâm Y Tế Quốc Gia Tokyo (NTT)", meta: "TP.HCM, 01/2026 · Phiên dịch cabin trực tiếp", desc: "Chăm sóc y tế tuyến cuối xuyên biên giới và chẩn đoán y khoa cùng MedArmor Clinic." },
+              { event: "Hội Nghị AstraZeneca CVRM Centurion 2025 & Hội Nghị Toàn Thể Santen Pharma", meta: "Trực tuyến / Zoom & KUDO, 2025 · Phiên dịch RSI", desc: "Cập nhật lâm sàng chuyên ngành tim mạch, thận, chuyển hóa và nhãn khoa." },
+              { event: "Hội Nghị Ngày Sức Khỏe FIV Việt Nam (FIV Vietnam Health Day)", meta: "Hội An, 2025 · Phiên dịch cabin trực tiếp", desc: "Đổi mới chăm sóc sức khỏe khu vực và dinh dưỡng y học." },
+              { event: "Đào Tạo Đánh Giá Nội Bộ An Toàn Sinh Học & An Ninh Sinh Học — PATH / USAID & RAHO6", meta: "2023–2024 · Phiên dịch cabin trực tiếp", desc: "Tiêu chuẩn an toàn sinh học phòng xét nghiệm và thẩm định chẩn đoán PCR." }
+            ]
+          },
+          {
+            id: "domain-policy",
+            icon: "fa-seedling",
+            accent: "sage",
+            badge: "Chuyên Ngành 04",
+            title: "Chính Sách Công, Phát Triển Bền Vững (ESG), Tài Chính, Nông Nghiệp & Văn Hóa",
+            items: [
+              { event: "Hội Nghị Xuất Khẩu Cà Phê, Ca Cao & Tuân Thủ Quy Định Chống Phá Rừng Châu Âu (EUDR)", meta: "TP.HCM, 11/2026 · Phiên dịch cabin trực tiếp", desc: "Quy định EUDR, truy xuất nguồn gốc và thương mại nông sản bền vững." },
+              { event: "Hội Nghị Bảo Tồn Đa Dạng Sinh Học Nam Trường Sơn", meta: "Đà Lạt, 11/2026 · Phiên dịch cabin trực tiếp", desc: "Bảo vệ hệ sinh thái rừng và quy hoạch bảo tồn đa dạng sinh học." },
+              { event: "Tương Tác Giữa Tiêu Chuẩn GRI và ISSB trong Báo Cáo Bền Vững — GRI", meta: "Sở Giao Dịch Chứng Khoán TP.HCM (HOSE), 05/2026 · Cabin trực tiếp", desc: "Khung công bố thông tin ESG toàn cầu và báo cáo bền vững thị trường vốn." },
+              { event: "Tập Đoàn Tư Vấn Boston (BCG) — Quy Hoạch Tổng Thể Phát Triển Tỉnh Lâm Đồng", meta: "Đà Lạt, 01–05/2026 · Phiên dịch cabin trực tiếp", desc: "Chuỗi phiên tư vấn cho UBND Tỉnh Lâm Đồng về chiến lược đột phá kinh tế vùng." },
+              { event: "Các Hội Nghị Thượng Đỉnh Ngân Hàng, Tài Chính & Đầu Tư Mạo Hiểm (2026)", meta: "Việt Nam, 2026 · Phiên dịch cabin trực tiếp", desc: "HSBC Premier Market Outlook, VinVentures Venture Forum 2026, Hội nghị Ngân hàng & Bảo hiểm Châu Á và Retail Asia Summit 2026." },
+              { event: "Thủy Sản, Nguyên Liệu Thực Phẩm & Năng Lượng (2026)", meta: "Penang & Việt Nam, 2026 · Phiên dịch cabin trực tiếp", desc: "Hội nghị Toàn cầu SyAqua 2026 (Penang), Aquaculture Vietnam & Vietshrimp Asia, FI Vietnam Halal Future, VIETNAM ETE & GREENERGY EXPO và hợp tác năng lượng Shanghai Electric Power / Trung Nam." },
+              { event: "Chiến Dịch Đề Cử Di Sản Thế Giới UNESCO — Quần Thể Khảo Cổ Óc Eo – Ba Thê", meta: "Rạch Giá, 2025 · Phiên dịch cabin trực tiếp", desc: "Khảo cổ học thực địa và thẩm định di sản quốc tế." }
+            ]
+          }
+        ],
+        history: [
+          { period: "2014 – Hiện tại", role: "Phiên dịch viên Hội nghị, Biên dịch viên & Diễn viên Lồng tiếng Tự do", org: "Toàn cầu (Làm việc tại Việt Nam)", desc: "Hơn 10 năm liên tục cung cấp dịch vụ phiên dịch SI, RSI, CI và lồng tiếng cho các cơ quan Liên Hợp Quốc, đại sứ quán, bộ/ngành và tập đoàn đa quốc gia." },
+          { period: "2021 – 2023", role: "Phiên dịch viên Hội nghị Toàn thời gian", org: "Học viện Thực thi Pháp luật Quốc tế (ILEA), Bangkok, Thái Lan", desc: "Phiên dịch song song và nối tiếp cho các khóa đào tạo thực thi pháp luật khu vực về tội phạm mạng, điều tra chứng cứ số, kiểm soát biên giới tự động và chống rửa tiền." },
+          { period: "2015 – 2017", role: "Trợ lý Dự án", org: "Trung tâm Nghiên cứu Ứng dụng Sức khỏe Nam giới và Cộng đồng (CARMAH)", desc: "Hỗ trợ nghiên cứu y tế cộng đồng, điều phối chương trình HIV/PrEP và báo cáo kỹ thuật song ngữ." },
+          { period: "2014 – 2015", role: "Cán bộ Truyền thông", org: "Tổ chức Operation Smile Việt Nam", desc: "Quản lý truyền thông song ngữ và điều phối thực địa cho các chương trình phẫu thuật nhân đạo quốc tế." }
+        ],
+        education: [
+          { period: "2018 – 2020", degree: "Ngôn ngữ học Ứng dụng & Nghiên cứu Phiên dịch (Langues Étrangères Appliquées)", school: "Đại học Lumière Lyon 2, Pháp" },
+          { period: "2011 – 2015", degree: "Cử nhân Ngôn ngữ Anh (Truyền thông Chuyên nghiệp, Biên phiên dịch & Ngôn ngữ học)", school: "Đại học Văn Lang, Việt Nam" }
+        ]
+      }
+    };
+
+    let currentLang = 'en';
+
+    function renderDynamicContent(lang) {
+      const data = portfolioData[lang];
+      document.documentElement.lang = lang;
+
+      // Update static i18n keys
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) {
+          el.innerHTML = data[key];
+        }
+      });
+
+      // Render Domain Deep-Dive Cards
+      const expContainer = document.getElementById('experience-list');
+      expContainer.innerHTML = data.domains.map(domain => {
+        const badgeClass = domain.accent === 'sage'
+          ? 'bg-sage/15 text-sage'
+          : 'bg-terracotta/10 text-terracotta';
+        const iconBgClass = domain.accent === 'sage'
+          ? 'bg-sage text-paper'
+          : 'bg-terracotta text-paper';
+
+        const itemsHtml = domain.items.map(item => `
+          <div class="group p-4 sm:p-5 rounded-2xl bg-parchment/70 border border-borderWarm/80 hover:border-terracotta/50 hover:bg-parchment transition">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1.5">
+              <h4 class="font-semibold text-espresso text-base leading-snug">${item.event}</h4>
+              <span class="text-xs font-semibold text-terracotta shrink-0">${item.meta}</span>
+            </div>
+            <p class="text-sm text-warmgray leading-relaxed">${item.desc}</p>
+          </div>
+        `).join('');
+
+        return `
+          <section id="${domain.id}" class="domain-card bg-paper border border-borderWarm rounded-3xl p-6 sm:p-9 editorial-shadow">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-borderWarm">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl ${iconBgClass} flex items-center justify-center text-xl shrink-0 shadow-sm">
+                  <i class="fa-solid ${domain.icon}"></i>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${badgeClass} mb-1.5">${domain.badge}</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-tight">${domain.title}</h3>
+                </div>
+              </div>
+              <a href="#domains" class="text-xs font-semibold text-sage hover:text-terracotta transition px-3 py-1.5 rounded-full bg-parchment border border-borderWarm">
+                ${data.backTopLink}
+              </a>
+            </div>
+            <div class="grid grid-cols-1 gap-3.5">
+              ${itemsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // Render Work History
+      const historyContainer = document.getElementById('work-history-list');
+      historyContainer.innerHTML = data.history.map(item => `
+        <div class="relative pl-5 border-l-2 border-terracotta/40">
+          <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-terracotta"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">${item.period}</span>
+          <h3 class="font-semibold text-espresso text-base mt-0.5">${item.role}</h3>
+          <p class="text-xs font-semibold text-sage mb-1.5">${item.org}</p>
+          <p class="text-sm text-warmgray leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+
+      // Render Education
+      const eduContainer = document.getElementById('education-list');
+      eduContainer.innerHTML = data.education.map(edu => `
+        <div class="p-4 rounded-2xl bg-parchment border border-borderWarm">
+          <span class="text-xs font-bold uppercase tracking-wider text-sage">${edu.period}</span>
+          <h3 class="font-semibold text-espresso text-sm sm:text-base mt-1 leading-snug">${edu.degree}</h3>
+          <p class="text-xs text-warmgray mt-1">${edu.school}</p>
+        </div>
+      `).join('');
+    }
+
+    function selectLanguage(lang, hideGateway) {
+      currentLang = lang;
+      renderDynamicContent(lang);
+
+      const btnEn = document.getElementById('btn-en');
+      const btnVi = document.getElementById('btn-vi');
+      const gwEn = document.getElementById('gw-en');
+      const gwVi = document.getElementById('gw-vi');
+
+      if (lang === 'en') {
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-terracotta text-paper shadow-sm cursor-pointer';
+        btnVi.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-espresso hover:text-terracotta cursor-pointer';
+        gwEn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-paper transition cursor-pointer';
+        gwVi.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper/10 text-paper hover:bg-paper/20 border border-paper/20 transition cursor-pointer';
+      } else {
+        btnVi.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-terracotta text-paper shadow-sm cursor-pointer';
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-espresso hover:text-terracotta cursor-pointer';
+        gwVi.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-paper transition cursor-pointer';
+        gwEn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-paper/10 text-paper hover:bg-paper/20 border border-paper/20 transition cursor-pointer';
+      }
+
+      if (hideGateway) {
+        const gw = document.getElementById('language-gateway');
+        if (gw) gw.style.display = 'none';
+      }
+    }
+
+    function copyContact(text, type) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        const toastText = document.getElementById('copy-toast-text');
+        if (currentLang === 'vi') {
+          toastText.textContent = type === 'phone'
+            ? 'Đã sao chép số điện thoại / Zalo / WhatsApp!'
+            : 'Đã sao chép địa chỉ email!';
+        } else {
+          toastText.textContent = type === 'phone'
+            ? 'Copied phone / Zalo / WhatsApp number!'
+            : 'Copied email address!';
+        }
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2600);
+      } catch (err) {
+        // Silent fallback
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDynamicContent('en');
+    });
+  </script>
+</body>
+</html>
